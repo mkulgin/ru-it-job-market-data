@@ -52,6 +52,8 @@ def build_readme(summary: dict, week_tag: str) -> str:
 
     return f"""# Russian & CIS IT Job Market Open Dataset (CC BY 4.0)
 
+> **EN** · [Русская версия ↓](#о-датасете-на-русском) · [Hugging Face](https://huggingface.co/datasets/mkulgin/ru-it-job-market-data) · [Kaggle](https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data) · [PyPI `gitjob-data`](https://pypi.org/project/gitjob-data/) · [Glama MCP](https://glama.ai/mcp/connectors/ru.gitjob/git-jobru)
+
 [![Python Jobs](https://gitjob.ru/api/badge/stack/python.svg)](https://gitjob.ru/jobs/python)
 [![Go Jobs](https://gitjob.ru/api/badge/stack/go.svg)](https://gitjob.ru/jobs/go)
 [![DevOps Jobs](https://gitjob.ru/api/badge/stack/devops.svg)](https://gitjob.ru/jobs/devops)
@@ -112,6 +114,22 @@ print(roles.sort_values("median_rub", ascending=False).head(10))
 
 - Endpoint: `POST https://gitjob.ru/api/mcp` (JSON-RPC 2.0, read-only, rate-limited)
 - Docs: [gitjob.ru/llms.txt](https://gitjob.ru/llms.txt)
+- Glama Connector: [glama.ai/mcp/connectors/ru.gitjob/git-jobru](https://glama.ai/mcp/connectors/ru.gitjob/git-jobru)
+
+---
+
+## О датасете (на русском)
+
+Еженедельно обновляемый **открытый датасет IT-рынка и зарплат в России и СНГ** (CSV и JSON, лицензия **CC BY 4.0**, строго **0 персональных данных**, соответствует 152-ФЗ). Данные собираются только по прямым IT-вакансиям без кадровых агентств на проекте **[gitjob.ru](https://gitjob.ru/open-data)**.
+
+- **Текущий срез ({updated_at}):** **{totals.get('active_vacancies', 0):,}** активных прямых вакансий · доля удалёнки **{totals.get('remote_pct', 0)}%** · вилка указана в **{totals.get('with_salary_pct', 0)}%** · общая медиана зарплат **{fmt_rub(totals.get('median_salary_rub'))}**.
+- **Портал открытых данных и SVG-бейджи:** [gitjob.ru/open-data](https://gitjob.ru/open-data)
+- **Калькулятор IT-зарплат:** [gitjob.ru/salary](https://gitjob.ru/salary) · **Пульс рынка:** [gitjob.ru/pulse](https://gitjob.ru/pulse) · **Компании, которые нанимают:** [gitjob.ru/hiring-now](https://gitjob.ru/hiring-now)
+- **Python-клиент и CLI:** `pip install gitjob-data` ([PyPI](https://pypi.org/project/gitjob-data/))
+- **Зеркала датасета:** [Hugging Face](https://huggingface.co/datasets/mkulgin/ru-it-job-market-data) · [Kaggle](https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data)
+- **Публичный MCP-сервер для AI-ассистентов:** `POST https://gitjob.ru/api/mcp` ([спецификация](https://gitjob.ru/llms.txt))
+
+Можно свободно использовать в статьях, исследованиях, дипломах, дашбордах и пет-проектах с указанием источника: `gitjob.ru (https://gitjob.ru/open-data)`.
 """
 
 
@@ -208,7 +226,7 @@ def build_html(summary: dict, week_tag: str) -> str:
 <body>
   <main class="wrap">
     <h1>Russian &amp; CIS IT Job Market Open Dataset</h1>
-    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>{updated_at}</strong> (<code>{week_tag}</code>).</p>
+    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>{updated_at}</strong> (<code>{week_tag}</code>) &middot; <a href="#ru">Русская версия &darr;</a></p>
 
     <div class="badges">
       <a href="https://gitjob.ru/jobs/python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
@@ -254,6 +272,18 @@ def build_html(summary: dict, week_tag: str) -> str:
 roles = pd.read_csv("https://gitjob.ru/api/open-data/roles.csv")
 skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
 print(roles.sort_values("median_rub", ascending=False).head(10))</code></pre>
+
+    <section id="ru" lang="ru" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e7e1d6">
+      <h2>Открытые данные IT-рынка и зарплат РФ и СНГ (CC BY 4.0)</h2>
+      <p>Еженедельно обновляемый обезличенный датасет прямых IT-вакансий без агентств (0 ПДн, 152-ФЗ). Текущий срез ({updated_at}): <strong>{totals.get('active_vacancies', 0):,}</strong> вакансий, доля удалёнки <strong>{totals.get('remote_pct', 0)}%</strong>, медиана зарплат <strong>{fmt_rub(totals.get('median_salary_rub'))}</strong>.</p>
+      <p>
+        <a href="https://gitjob.ru/open-data">Портал открытых данных gitjob.ru</a> &middot;
+        <a href="https://pypi.org/project/gitjob-data/">PyPI gitjob-data</a> &middot;
+        <a href="https://huggingface.co/datasets/mkulgin/ru-it-job-market-data">Hugging Face</a> &middot;
+        <a href="https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data">Kaggle</a> &middot;
+        <a href="https://glama.ai/mcp/connectors/ru.gitjob/git-jobru">Glama MCP</a>
+      </p>
+    </section>
 
     <footer>
       Data source: <a href="https://gitjob.ru/open-data">gitjob.ru/open-data</a> (CC BY 4.0) &middot;

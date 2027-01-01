@@ -1,5 +1,7 @@
 # Russian & CIS IT Job Market Open Dataset (CC BY 4.0)
 
+> **EN** · [Русская версия ↓](#о-датасете-на-русском) · [Hugging Face](https://huggingface.co/datasets/mkulgin/ru-it-job-market-data) · [Kaggle](https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data) · [PyPI `gitjob-data`](https://pypi.org/project/gitjob-data/) · [Glama MCP](https://glama.ai/mcp/connectors/ru.gitjob/git-jobru)
+
 [![Python Jobs](https://gitjob.ru/api/badge/stack/python.svg)](https://gitjob.ru/jobs/python)
 [![Go Jobs](https://gitjob.ru/api/badge/stack/go.svg)](https://gitjob.ru/jobs/go)
 [![DevOps Jobs](https://gitjob.ru/api/badge/stack/devops.svg)](https://gitjob.ru/jobs/devops)
@@ -88,3 +90,19 @@ print(roles.sort_values("median_rub", ascending=False).head(10))
 
 - Endpoint: `POST https://gitjob.ru/api/mcp` (JSON-RPC 2.0, read-only, rate-limited)
 - Docs: [gitjob.ru/llms.txt](https://gitjob.ru/llms.txt)
+- Glama Connector: [glama.ai/mcp/connectors/ru.gitjob/git-jobru](https://glama.ai/mcp/connectors/ru.gitjob/git-jobru)
+
+---
+
+## О датасете (на русском)
+
+Еженедельно обновляемый **открытый датасет IT-рынка и зарплат в России и СНГ** (CSV и JSON, лицензия **CC BY 4.0**, строго **0 персональных данных**, соответствует 152-ФЗ). Данные собираются только по прямым IT-вакансиям без кадровых агентств на проекте **[gitjob.ru](https://gitjob.ru/open-data)**.
+
+- **Текущий срез (2027-01-01):** **1,988** активных прямых вакансий · доля удалёнки **40.4%** · вилка указана в **18.4%** · общая медиана зарплат **200 000 ₽**.
+- **Портал открытых данных и SVG-бейджи:** [gitjob.ru/open-data](https://gitjob.ru/open-data)
+- **Калькулятор IT-зарплат:** [gitjob.ru/salary](https://gitjob.ru/salary) · **Пульс рынка:** [gitjob.ru/pulse](https://gitjob.ru/pulse) · **Компании, которые нанимают:** [gitjob.ru/hiring-now](https://gitjob.ru/hiring-now)
+- **Python-клиент и CLI:** `pip install gitjob-data` ([PyPI](https://pypi.org/project/gitjob-data/))
+- **Зеркала датасета:** [Hugging Face](https://huggingface.co/datasets/mkulgin/ru-it-job-market-data) · [Kaggle](https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data)
+- **Публичный MCP-сервер для AI-ассистентов:** `POST https://gitjob.ru/api/mcp` ([спецификация](https://gitjob.ru/llms.txt))
+
+Можно свободно использовать в статьях, исследованиях, дипломах, дашбордах и пет-проектах с указанием источника: `gitjob.ru (https://gitjob.ru/open-data)`.

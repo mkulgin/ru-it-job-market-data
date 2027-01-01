@@ -40,7 +40,7 @@
 <body>
   <main class="wrap">
     <h1>Russian &amp; CIS IT Job Market Open Dataset</h1>
-    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>2027-01-01</strong> (<code>2026-W53</code>).</p>
+    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>2027-01-01</strong> (<code>2026-W53</code>) &middot; <a href="#ru">Русская версия &darr;</a></p>
 
     <div class="badges">
       <a href="https://gitjob.ru/jobs/python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
@@ -324,6 +324,18 @@
 roles = pd.read_csv("https://gitjob.ru/api/open-data/roles.csv")
 skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
 print(roles.sort_values("median_rub", ascending=False).head(10))</code></pre>
+
+    <section id="ru" lang="ru" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e7e1d6">
+      <h2>Открытые данные IT-рынка и зарплат РФ и СНГ (CC BY 4.0)</h2>
+      <p>Еженедельно обновляемый обезличенный датасет прямых IT-вакансий без агентств (0 ПДн, 152-ФЗ). Текущий срез (2027-01-01): <strong>1,988</strong> вакансий, доля удалёнки <strong>40.4%</strong>, медиана зарплат <strong>200 000 ₽</strong>.</p>
+      <p>
+        <a href="https://gitjob.ru/open-data">Портал открытых данных gitjob.ru</a> &middot;
+        <a href="https://pypi.org/project/gitjob-data/">PyPI gitjob-data</a> &middot;
+        <a href="https://huggingface.co/datasets/mkulgin/ru-it-job-market-data">Hugging Face</a> &middot;
+        <a href="https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data">Kaggle</a> &middot;
+        <a href="https://glama.ai/mcp/connectors/ru.gitjob/git-jobru">Glama MCP</a>
+      </p>
+    </section>
 
     <footer>
       Data source: <a href="https://gitjob.ru/open-data">gitjob.ru/open-data</a> (CC BY 4.0) &middot;
