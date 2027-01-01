@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Russian &amp; CIS IT Job Market Open Dataset (CC BY 4.0) | gitjob.ru</title>
+  <meta name="description" content="Weekly auto-updated anonymized dataset of Russian and CIS IT salaries by role, remote share, and skills in demand. Powered by gitjob.ru.">
+  <link rel="canonical" href="https://mkulgin.github.io/ru-it-job-market-data/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Russian & CIS IT Job Market Open Dataset", "description": "Weekly auto-updated anonymized dataset of direct IT vacancies, median salaries (P25/Median/P75 in RUB), remote work share, and top skills in Russia & CIS.", "url": "https://mkulgin.github.io/ru-it-job-market-data/", "isBasedOn": "https://gitjob.ru/open-data", "license": "https://creativecommons.org/licenses/by/4.0/", "creator": {"@type": "Person", "name": "Maxim Kulgin", "url": "https://mkulgin.github.io/"}, "dateModified": "2027-01-01", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://gitjob.ru/api/open-data/roles.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://gitjob.ru/api/open-data/skills.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://gitjob.ru/api/open-data/summary.json"}]}</script>
+  <style>
+    :root { color-scheme: light dark; --bg: #ffffff; --fg: #111827; --muted: #6b7280; --card: #f9fafb; --border: #e5e7eb; --accent: #2563eb; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b0f19; --fg: #f3f4f6; --muted: #9ca3af; --card: #111827; --border: #1f2937; --accent: #60a5fa; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 56px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; line-height: 1.25; }
+    h2 { font-size: 1.25rem; margin: 32px 0 12px; }
+    p.lead { color: var(--muted); margin: 0 0 20px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .kpi .label { font-size: 0.82rem; color: var(--muted); }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-size: 0.9rem; font-weight: 500; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--card); font-weight: 600; }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    .bar { height: 5px; background: var(--border); border-radius: 99px; margin-top: 4px; min-width: 80px; }
+    .bar span { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+    pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.88rem; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Russian &amp; CIS IT Job Market Open Dataset</h1>
+    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>2027-01-01</strong> (<code>2026-W53</code>).</p>
+
+    <div class="badges">
+      <a href="https://gitjob.ru/jobs/tag-python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/tag-go"><img src="https://gitjob.ru/api/badge/stack/go.svg" alt="Go IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/role-devops"><img src="https://gitjob.ru/api/badge/stack/devops.svg" alt="DevOps IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/role-data-ml"><img src="https://gitjob.ru/api/badge/stack/ml.svg" alt="Data ML IT jobs"></a>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="https://gitjob.ru/open-data">Live Open Data Portal on gitjob.ru</a>
+      <a class="btn" href="https://gitjob.ru/salary">Salary Calculator</a>
+      <a class="btn" href="https://gitjob.ru/pulse">IT Market Pulse</a>
+      <a class="btn" href="https://gitjob.ru/hiring-now">Hiring Companies</a>
+      <a class="btn" href="https://github.com/mkulgin/ru-it-job-market-data">GitHub Archive (CSV/JSON)</a>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Active direct vacancies</div><div class="val">1,994</div></div>
+      <div class="kpi"><div class="label">Remote share</div><div class="val">40.6%</div></div>
+      <div class="kpi"><div class="label">With public salary</div><div class="val">18.4%</div></div>
+      <div class="kpi"><div class="label">Overall median salary</div><div class="val">200 000 ₽</div></div>
+    </section>
+
+    <h2>Salaries &amp; Demand by Role (Top 15)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th class="num">Vacancies</th><th class="num">Remote</th><th class="num">P25</th><th class="num">Median</th><th class="num">P75</th></tr></thead>
+        <tbody><tr>
+          <td><code>backend</code></td>
+          <td class="num">323</td>
+          <td class="num">48.9%</td>
+          <td class="num">180 000 ₽</td>
+          <td class="num"><strong>250 000 ₽</strong>
+            <div class="bar"><span style="width:50%"></span></div>
+          </td>
+          <td class="num">380 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>analytics</code></td>
+          <td class="num">257</td>
+          <td class="num">27.6%</td>
+          <td class="num">161 500 ₽</td>
+          <td class="num"><strong>200 000 ₽</strong>
+            <div class="bar"><span style="width:40%"></span></div>
+          </td>
+          <td class="num">255 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>devops</code></td>
+          <td class="num">190</td>
+          <td class="num">34.2%</td>
+          <td class="num">110 000 ₽</td>
+          <td class="num"><strong>237 500 ₽</strong>
+            <div class="bar"><span style="width:47%"></span></div>
+          </td>
+          <td class="num">350 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>data_ml</code></td>
+          <td class="num">171</td>
+          <td class="num">39.8%</td>
+          <td class="num">180 000 ₽</td>
+          <td class="num"><strong>280 000 ₽</strong>
+            <div class="bar"><span style="width:56%"></span></div>
+          </td>
+          <td class="num">368 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>qa</code></td>
+          <td class="num">142</td>
+          <td class="num">47.2%</td>
+          <td class="num">65 000 ₽</td>
+          <td class="num"><strong>150 000 ₽</strong>
+            <div class="bar"><span style="width:30%"></span></div>
+          </td>
+          <td class="num">200 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>security</code></td>
+          <td class="num">130</td>
+          <td class="num">25.4%</td>
+          <td class="num">130 000 ₽</td>
+          <td class="num"><strong>180 000 ₽</strong>
+            <div class="bar"><span style="width:36%"></span></div>
+          </td>
+          <td class="num">200 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>gamedev</code></td>
+          <td class="num">106</td>
+          <td class="num">67.9%</td>
+          <td class="num">47 500 ₽</td>
+          <td class="num"><strong>100 000 ₽</strong>
+            <div class="bar"><span style="width:20%"></span></div>
+          </td>
+          <td class="num">152 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>product</code></td>
+          <td class="num">95</td>
+          <td class="num">41.1%</td>
+          <td class="num">200 000 ₽</td>
+          <td class="num"><strong>300 000 ₽</strong>
+            <div class="bar"><span style="width:60%"></span></div>
+          </td>
+          <td class="num">475 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>fullstack</code></td>
+          <td class="num">88</td>
+          <td class="num">55.7%</td>
+          <td class="num">138 750 ₽</td>
+          <td class="num"><strong>215 000 ₽</strong>
+            <div class="bar"><span style="width:43%"></span></div>
+          </td>
+          <td class="num">285 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>design</code></td>
+          <td class="num">68</td>
+          <td class="num">51.5%</td>
+          <td class="num">93 750 ₽</td>
+          <td class="num"><strong>150 000 ₽</strong>
+            <div class="bar"><span style="width:30%"></span></div>
+          </td>
+          <td class="num">212 750 ₽</td>
+        </tr>
+<tr>
+          <td><code>1c</code></td>
+          <td class="num">67</td>
+          <td class="num">34.3%</td>
+          <td class="num">175 000 ₽</td>
+          <td class="num"><strong>225 000 ₽</strong>
+            <div class="bar"><span style="width:45%"></span></div>
+          </td>
+          <td class="num">250 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>mobile</code></td>
+          <td class="num">64</td>
+          <td class="num">32.8%</td>
+          <td class="num">128 250 ₽</td>
+          <td class="num"><strong>150 000 ₽</strong>
+            <div class="bar"><span style="width:30%"></span></div>
+          </td>
+          <td class="num">300 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>frontend</code></td>
+          <td class="num">64</td>
+          <td class="num">56.2%</td>
+          <td class="num">114 000 ₽</td>
+          <td class="num"><strong>209 000 ₽</strong>
+            <div class="bar"><span style="width:41%"></span></div>
+          </td>
+          <td class="num">230 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>management</code></td>
+          <td class="num">63</td>
+          <td class="num">31.7%</td>
+          <td class="num">225 000 ₽</td>
+          <td class="num"><strong>500 000 ₽</strong>
+            <div class="bar"><span style="width:100%"></span></div>
+          </td>
+          <td class="num">750 000 ₽</td>
+        </tr>
+<tr>
+          <td><code>project</code></td>
+          <td class="num">52</td>
+          <td class="num">38.5%</td>
+          <td class="num">100 000 ₽</td>
+          <td class="num"><strong>130 000 ₽</strong>
+            <div class="bar"><span style="width:26%"></span></div>
+          </td>
+          <td class="num">305 000 ₽</td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <h2>Top 15 Technical Skills</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Skill</th><th class="num">Vacancies</th><th class="num">Share</th><th class="num">Median Salary</th></tr></thead>
+        <tbody><tr>
+          <td><code>python</code></td>
+          <td class="num">368</td>
+          <td class="num">18.5%</td>
+          <td class="num"><strong>240 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>sql</code></td>
+          <td class="num">282</td>
+          <td class="num">14.1%</td>
+          <td class="num"><strong>200 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>postgresql</code></td>
+          <td class="num">200</td>
+          <td class="num">10.0%</td>
+          <td class="num"><strong>250 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>ai</code></td>
+          <td class="num">181</td>
+          <td class="num">9.1%</td>
+          <td class="num"><strong>200 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>linux</code></td>
+          <td class="num">171</td>
+          <td class="num">8.6%</td>
+          <td class="num"><strong>180 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>kubernetes</code></td>
+          <td class="num">164</td>
+          <td class="num">8.2%</td>
+          <td class="num"><strong>350 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>qa</code></td>
+          <td class="num">135</td>
+          <td class="num">6.8%</td>
+          <td class="num"><strong>150 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>llm</code></td>
+          <td class="num">133</td>
+          <td class="num">6.7%</td>
+          <td class="num"><strong>300 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>remote</code></td>
+          <td class="num">133</td>
+          <td class="num">6.7%</td>
+          <td class="num"><strong>250 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>docker</code></td>
+          <td class="num">124</td>
+          <td class="num">6.2%</td>
+          <td class="num"><strong>240 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>backend</code></td>
+          <td class="num">116</td>
+          <td class="num">5.8%</td>
+          <td class="num"><strong>240 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>java</code></td>
+          <td class="num">113</td>
+          <td class="num">5.7%</td>
+          <td class="num"><strong>212 500 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>gamedev</code></td>
+          <td class="num">112</td>
+          <td class="num">5.6%</td>
+          <td class="num"><strong>100 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>typescript</code></td>
+          <td class="num">108</td>
+          <td class="num">5.4%</td>
+          <td class="num"><strong>215 000 ₽</strong></td>
+        </tr>
+<tr>
+          <td><code>devops</code></td>
+          <td class="num">102</td>
+          <td class="num">5.1%</td>
+          <td class="num"><strong>280 379 ₽</strong></td>
+        </tr></tbody>
+      </table>
+    </div>
+
+    <h2>Use in Python / pandas</h2>
+    <pre><code>import pandas as pd
+
+roles = pd.read_csv("https://gitjob.ru/api/open-data/roles.csv")
+skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
+print(roles.sort_values("median_rub", ascending=False).head(10))</code></pre>
+
+    <footer>
+      Data source: <a href="https://gitjob.ru/open-data">gitjob.ru/open-data</a> (CC BY 4.0) &middot;
+      Public MCP Server: <a href="https://gitjob.ru/llms.txt">gitjob.ru/llms.txt</a> &middot;
+      Maintained by <a href="https://mkulgin.github.io/">Maxim Kulgin</a>.
+    </footer>
+  </main>
+</body>
+</html>

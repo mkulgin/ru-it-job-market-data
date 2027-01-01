@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mkulgin.github.io/ru-it-job-market-data/sitemap.xml

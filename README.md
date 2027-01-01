@@ -7,6 +7,7 @@
 
 Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in Russia & CIS: salary medians (P25 / Median / P75 in RUB), remote work share, and top technical skills.
 
+- **Interactive web dashboard:** [mkulgin.github.io/ru-it-job-market-data](https://mkulgin.github.io/ru-it-job-market-data/)
 - **Source & live interactive portal:** [gitjob.ru/open-data](https://gitjob.ru/open-data)
 - **Live salary calculator:** [gitjob.ru/salary](https://gitjob.ru/salary)
 - **Live IT Market Pulse:** [gitjob.ru/pulse](https://gitjob.ru/pulse)
@@ -69,8 +70,6 @@ Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in 
 
 ## Quick Start (Python / pandas)
 
-Load live data directly from [gitjob.ru](https://gitjob.ru/open-data) or from this repository:
-
 ```python
 import pandas as pd
 
@@ -80,20 +79,12 @@ skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
 print(roles.sort_values("median_rub", ascending=False).head(10))
 ```
 
-Or via `curl`:
-
-```bash
-curl -s https://gitjob.ru/api/open-data/summary.json | jq '.totals'
-```
-
 ## Files & Weekly History
 
 - Latest snapshot: [`data/latest/summary.json`](data/latest/summary.json), [`data/latest/roles.csv`](data/latest/roles.csv), [`data/latest/skills.csv`](data/latest/skills.csv)
 - Weekly archive: [`2026-W53`](data/history/2026-W53/)
 
 ## Public MCP Server (AI Assistants)
-
-Connect Claude, Cursor, or any MCP-compatible client directly to live Russian & CIS IT vacancies:
 
 - Endpoint: `POST https://gitjob.ru/api/mcp` (JSON-RPC 2.0, read-only, rate-limited)
 - Docs: [gitjob.ru/llms.txt](https://gitjob.ru/llms.txt)

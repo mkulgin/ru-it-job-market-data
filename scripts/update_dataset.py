@@ -4,20 +4,23 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import pathlib
 import urllib.request
 
 BASE_URL = "https://gitjob.ru/api/open-data"
+PAGES_URL = "https://mkulgin.github.io/ru-it-job-market-data/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LATEST_DIR = ROOT / "data" / "latest"
 HISTORY_DIR = ROOT / "data" / "history"
+DOCS_DIR = ROOT / "docs"
 
 
 def fetch(name: str) -> bytes:
     req = urllib.request.Request(
         f"{BASE_URL}/{name}",
-        headers={"User-Agent": "ru-it-job-market-data-updater/1.0 (+https://github.com/mkulgin/ru-it-job-market-data)"},
+        headers={"User-Agent": "ru-it-job-market-data-updater/1.1 (+https://github.com/mkulgin/ru-it-job-market-data)"},
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.read()
@@ -25,7 +28,7 @@ def fetch(name: str) -> bytes:
 
 def fmt_rub(val: int | float | None) -> str:
     if val is None:
-        return "—"
+        return "-"
     return f"{int(round(val)):,} ₽".replace(",", " ")
 
 
@@ -56,6 +59,7 @@ def build_readme(summary: dict, week_tag: str) -> str:
 
 Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in Russia & CIS: salary medians (P25 / Median / P75 in RUB), remote work share, and top technical skills.
 
+- **Interactive web dashboard:** [mkulgin.github.io/ru-it-job-market-data]({PAGES_URL})
 - **Source & live interactive portal:** [gitjob.ru/open-data](https://gitjob.ru/open-data)
 - **Live salary calculator:** [gitjob.ru/salary](https://gitjob.ru/salary)
 - **Live IT Market Pulse:** [gitjob.ru/pulse](https://gitjob.ru/pulse)
@@ -90,8 +94,6 @@ Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in 
 
 ## Quick Start (Python / pandas)
 
-Load live data directly from [gitjob.ru](https://gitjob.ru/open-data) or from this repository:
-
 ```python
 import pandas as pd
 
@@ -101,12 +103,6 @@ skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
 print(roles.sort_values("median_rub", ascending=False).head(10))
 ```
 
-Or via `curl`:
-
-```bash
-curl -s https://gitjob.ru/api/open-data/summary.json | jq '.totals'
-```
-
 ## Files & Weekly History
 
 - Latest snapshot: [`data/latest/summary.json`](data/latest/summary.json), [`data/latest/roles.csv`](data/latest/roles.csv), [`data/latest/skills.csv`](data/latest/skills.csv)
@@ -114,16 +110,166 @@ curl -s https://gitjob.ru/api/open-data/summary.json | jq '.totals'
 
 ## Public MCP Server (AI Assistants)
 
-Connect Claude, Cursor, or any MCP-compatible client directly to live Russian & CIS IT vacancies:
-
 - Endpoint: `POST https://gitjob.ru/api/mcp` (JSON-RPC 2.0, read-only, rate-limited)
 - Docs: [gitjob.ru/llms.txt](https://gitjob.ru/llms.txt)
+"""
+
+
+def build_html(summary: dict, week_tag: str) -> str:
+    totals = summary.get("totals", {})
+    updated_at = summary.get("updated_at", "")[:10]
+    roles = summary.get("by_role", [])[:15]
+    skills = summary.get("top_skills", [])[:15]
+    max_med = max((r.get("median_rub") or 0 for r in roles), default=1) or 1
+
+    role_rows_html = "\n".join(
+        f"""<tr>
+          <td><code>{html.escape(str(r['role']))}</code></td>
+          <td class="num">{r['count']}</td>
+          <td class="num">{r['remote_pct']}%</td>
+          <td class="num">{fmt_rub(r.get('p25_rub'))}</td>
+          <td class="num"><strong>{fmt_rub(r.get('median_rub'))}</strong>
+            <div class="bar"><span style="width:{min(100, int(((r.get('median_rub') or 0) / max_med) * 100))}%"></span></div>
+          </td>
+          <td class="num">{fmt_rub(r.get('p75_rub'))}</td>
+        </tr>"""
+        for r in roles
+    )
+
+    skill_rows_html = "\n".join(
+        f"""<tr>
+          <td><code>{html.escape(str(s['skill']))}</code></td>
+          <td class="num">{s['count']}</td>
+          <td class="num">{s['share_pct']}%</td>
+          <td class="num"><strong>{fmt_rub(s.get('median_rub'))}</strong></td>
+        </tr>"""
+        for s in skills
+    )
+
+    json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": "Russian & CIS IT Job Market Open Dataset",
+            "description": "Weekly auto-updated anonymized dataset of direct IT vacancies, median salaries (P25/Median/P75 in RUB), remote work share, and top skills in Russia & CIS.",
+            "url": PAGES_URL,
+            "isBasedOn": "https://gitjob.ru/open-data",
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "creator": {"@type": "Person", "name": "Maxim Kulgin", "url": "https://mkulgin.github.io/"},
+            "dateModified": updated_at,
+            "distribution": [
+                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://gitjob.ru/api/open-data/roles.csv"},
+                {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://gitjob.ru/api/open-data/skills.csv"},
+                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://gitjob.ru/api/open-data/summary.json"},
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Russian &amp; CIS IT Job Market Open Dataset (CC BY 4.0) | gitjob.ru</title>
+  <meta name="description" content="Weekly auto-updated anonymized dataset of Russian and CIS IT salaries by role, remote share, and skills in demand. Powered by gitjob.ru.">
+  <link rel="canonical" href="{PAGES_URL}">
+  <script type="application/ld+json">{json_ld}</script>
+  <style>
+    :root {{ color-scheme: light dark; --bg: #ffffff; --fg: #111827; --muted: #6b7280; --card: #f9fafb; --border: #e5e7eb; --accent: #2563eb; }}
+    @media (prefers-color-scheme: dark) {{ :root {{ --bg: #0b0f19; --fg: #f3f4f6; --muted: #9ca3af; --card: #111827; --border: #1f2937; --accent: #60a5fa; }} }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }}
+    .wrap {{ max-width: 980px; margin: 0 auto; padding: 28px 18px 56px; }}
+    h1 {{ font-size: 1.9rem; margin: 0 0 8px; line-height: 1.25; }}
+    h2 {{ font-size: 1.25rem; margin: 32px 0 12px; }}
+    p.lead {{ color: var(--muted); margin: 0 0 20px; }}
+    a {{ color: var(--accent); text-decoration: none; }}
+    a:hover {{ text-decoration: underline; }}
+    .badges {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }}
+    .kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 24px; }}
+    .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }}
+    .kpi .label {{ font-size: 0.82rem; color: var(--muted); }}
+    .kpi .val {{ font-size: 1.45rem; font-weight: 700; margin-top: 4px; }}
+    .links {{ display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }}
+    .btn {{ display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-size: 0.9rem; font-weight: 500; }}
+    .btn.primary {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
+    .table-wrap {{ overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 0.92rem; }}
+    th, td {{ padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }}
+    th {{ background: var(--card); font-weight: 600; }}
+    td.num, th.num {{ text-align: right; white-space: nowrap; }}
+    .bar {{ height: 5px; background: var(--border); border-radius: 99px; margin-top: 4px; min-width: 80px; }}
+    .bar span {{ display: block; height: 100%; background: var(--accent); border-radius: 99px; }}
+    pre {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.88rem; }}
+    footer {{ margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; }}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Russian &amp; CIS IT Job Market Open Dataset</h1>
+    <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>{updated_at}</strong> (<code>{week_tag}</code>).</p>
+
+    <div class="badges">
+      <a href="https://gitjob.ru/jobs/tag-python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/tag-go"><img src="https://gitjob.ru/api/badge/stack/go.svg" alt="Go IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/role-devops"><img src="https://gitjob.ru/api/badge/stack/devops.svg" alt="DevOps IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/role-data-ml"><img src="https://gitjob.ru/api/badge/stack/ml.svg" alt="Data ML IT jobs"></a>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="https://gitjob.ru/open-data">Live Open Data Portal on gitjob.ru</a>
+      <a class="btn" href="https://gitjob.ru/salary">Salary Calculator</a>
+      <a class="btn" href="https://gitjob.ru/pulse">IT Market Pulse</a>
+      <a class="btn" href="https://gitjob.ru/hiring-now">Hiring Companies</a>
+      <a class="btn" href="https://github.com/mkulgin/ru-it-job-market-data">GitHub Archive (CSV/JSON)</a>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">Active direct vacancies</div><div class="val">{totals.get('active_vacancies', 0):,}</div></div>
+      <div class="kpi"><div class="label">Remote share</div><div class="val">{totals.get('remote_pct', 0)}%</div></div>
+      <div class="kpi"><div class="label">With public salary</div><div class="val">{totals.get('with_salary_pct', 0)}%</div></div>
+      <div class="kpi"><div class="label">Overall median salary</div><div class="val">{fmt_rub(totals.get('median_salary_rub'))}</div></div>
+    </section>
+
+    <h2>Salaries &amp; Demand by Role (Top 15)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th class="num">Vacancies</th><th class="num">Remote</th><th class="num">P25</th><th class="num">Median</th><th class="num">P75</th></tr></thead>
+        <tbody>{role_rows_html}</tbody>
+      </table>
+    </div>
+
+    <h2>Top 15 Technical Skills</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Skill</th><th class="num">Vacancies</th><th class="num">Share</th><th class="num">Median Salary</th></tr></thead>
+        <tbody>{skill_rows_html}</tbody>
+      </table>
+    </div>
+
+    <h2>Use in Python / pandas</h2>
+    <pre><code>import pandas as pd
+
+roles = pd.read_csv("https://gitjob.ru/api/open-data/roles.csv")
+skills = pd.read_csv("https://gitjob.ru/api/open-data/skills.csv")
+print(roles.sort_values("median_rub", ascending=False).head(10))</code></pre>
+
+    <footer>
+      Data source: <a href="https://gitjob.ru/open-data">gitjob.ru/open-data</a> (CC BY 4.0) &middot;
+      Public MCP Server: <a href="https://gitjob.ru/llms.txt">gitjob.ru/llms.txt</a> &middot;
+      Maintained by <a href="https://mkulgin.github.io/">Maxim Kulgin</a>.
+    </footer>
+  </main>
+</body>
+</html>
 """
 
 
 def main() -> None:
     LATEST_DIR.mkdir(parents=True, exist_ok=True)
     HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
     summary_bytes = fetch("summary.json")
     roles_bytes = fetch("roles.csv")
@@ -146,9 +292,17 @@ def main() -> None:
         (target_dir / "roles.csv").write_bytes(roles_bytes)
         (target_dir / "skills.csv").write_bytes(skills_bytes)
 
-    readme = build_readme(summary, week_tag)
-    (ROOT / "README.md").write_text(readme, encoding="utf-8")
-    print(f"Updated dataset for {week_tag}: {summary['totals']['active_vacancies']} active vacancies")
+    (ROOT / "README.md").write_text(build_readme(summary, week_tag), encoding="utf-8")
+    (DOCS_DIR / "index.html").write_text(build_html(summary, week_tag), encoding="utf-8")
+    (DOCS_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {PAGES_URL}sitemap.xml\n", encoding="utf-8"
+    )
+    updated_at = summary.get("updated_at", "")[:10]
+    (DOCS_DIR / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{PAGES_URL}</loc><lastmod>{updated_at}</lastmod><changefreq>weekly</changefreq></url>\n</urlset>\n',
+        encoding="utf-8",
+    )
+    print(f"Updated dataset + GitHub Pages for {week_tag}: {summary['totals']['active_vacancies']} active vacancies")
 
 
 if __name__ == "__main__":
