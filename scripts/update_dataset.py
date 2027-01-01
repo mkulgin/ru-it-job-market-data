@@ -52,10 +52,10 @@ def build_readme(summary: dict, week_tag: str) -> str:
 
     return f"""# Russian & CIS IT Job Market Open Dataset (CC BY 4.0)
 
-[![Python Jobs](https://gitjob.ru/api/badge/stack/python.svg)](https://gitjob.ru/jobs/tag-python)
-[![Go Jobs](https://gitjob.ru/api/badge/stack/go.svg)](https://gitjob.ru/jobs/tag-go)
-[![DevOps Jobs](https://gitjob.ru/api/badge/stack/devops.svg)](https://gitjob.ru/jobs/role-devops)
-[![Data / ML Jobs](https://gitjob.ru/api/badge/stack/ml.svg)](https://gitjob.ru/jobs/role-data-ml)
+[![Python Jobs](https://gitjob.ru/api/badge/stack/python.svg)](https://gitjob.ru/jobs/python)
+[![Go Jobs](https://gitjob.ru/api/badge/stack/go.svg)](https://gitjob.ru/jobs/go)
+[![DevOps Jobs](https://gitjob.ru/api/badge/stack/devops.svg)](https://gitjob.ru/jobs/devops)
+[![Data / ML Jobs](https://gitjob.ru/api/badge/stack/ml.svg)](https://gitjob.ru/jobs/data-ml)
 
 Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in Russia & CIS: salary medians (P25 / Median / P75 in RUB), remote work share, and top technical skills.
 
@@ -211,10 +211,10 @@ def build_html(summary: dict, week_tag: str) -> str:
     <p class="lead">Weekly auto-updated, 100% anonymized salary &amp; skills statistics from direct IT employers (CC BY 4.0, zero personal data). Snapshot: <strong>{updated_at}</strong> (<code>{week_tag}</code>).</p>
 
     <div class="badges">
-      <a href="https://gitjob.ru/jobs/tag-python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
-      <a href="https://gitjob.ru/jobs/tag-go"><img src="https://gitjob.ru/api/badge/stack/go.svg" alt="Go IT jobs"></a>
-      <a href="https://gitjob.ru/jobs/role-devops"><img src="https://gitjob.ru/api/badge/stack/devops.svg" alt="DevOps IT jobs"></a>
-      <a href="https://gitjob.ru/jobs/role-data-ml"><img src="https://gitjob.ru/api/badge/stack/ml.svg" alt="Data ML IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/python"><img src="https://gitjob.ru/api/badge/stack/python.svg" alt="Python IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/go"><img src="https://gitjob.ru/api/badge/stack/go.svg" alt="Go IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/devops"><img src="https://gitjob.ru/api/badge/stack/devops.svg" alt="DevOps IT jobs"></a>
+      <a href="https://gitjob.ru/jobs/data-ml"><img src="https://gitjob.ru/api/badge/stack/ml.svg" alt="Data ML IT jobs"></a>
     </div>
 
     <div class="links">
