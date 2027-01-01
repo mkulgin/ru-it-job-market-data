@@ -1,0 +1,450 @@
+{
+  "updated_at": "2027-01-01T14:39:51+00:00",
+  "source": "gitjob.ru",
+  "source_url": "https://gitjob.ru/open-data",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "attribution": "Источник: gitjob.ru (https://gitjob.ru/open-data)",
+  "totals": {
+    "active_vacancies": 1994,
+    "with_salary": 367,
+    "with_salary_pct": 18.4,
+    "remote_count": 810,
+    "remote_pct": 40.6,
+    "direct_employers_pct": 44.5,
+    "median_salary_rub": 200000
+  },
+  "by_role": [
+    {
+      "role": "backend",
+      "count": 323,
+      "remote_pct": 48.9,
+      "with_salary": 72,
+      "median_rub": 250000,
+      "p25_rub": 180000,
+      "p75_rub": 380000
+    },
+    {
+      "role": "analytics",
+      "count": 257,
+      "remote_pct": 27.6,
+      "with_salary": 32,
+      "median_rub": 200000,
+      "p25_rub": 161500,
+      "p75_rub": 255000
+    },
+    {
+      "role": "devops",
+      "count": 190,
+      "remote_pct": 34.2,
+      "with_salary": 37,
+      "median_rub": 237500,
+      "p25_rub": 110000,
+      "p75_rub": 350000
+    },
+    {
+      "role": "data_ml",
+      "count": 171,
+      "remote_pct": 39.8,
+      "with_salary": 25,
+      "median_rub": 280000,
+      "p25_rub": 180000,
+      "p75_rub": 368000
+    },
+    {
+      "role": "qa",
+      "count": 142,
+      "remote_pct": 47.2,
+      "with_salary": 26,
+      "median_rub": 150000,
+      "p25_rub": 65000,
+      "p75_rub": 200000
+    },
+    {
+      "role": "security",
+      "count": 130,
+      "remote_pct": 25.4,
+      "with_salary": 6,
+      "median_rub": 180000,
+      "p25_rub": 130000,
+      "p75_rub": 200000
+    },
+    {
+      "role": "gamedev",
+      "count": 106,
+      "remote_pct": 67.9,
+      "with_salary": 16,
+      "median_rub": 100000,
+      "p25_rub": 47500,
+      "p75_rub": 152000
+    },
+    {
+      "role": "product",
+      "count": 95,
+      "remote_pct": 41.1,
+      "with_salary": 15,
+      "median_rub": 300000,
+      "p25_rub": 200000,
+      "p75_rub": 475000
+    },
+    {
+      "role": "fullstack",
+      "count": 88,
+      "remote_pct": 55.7,
+      "with_salary": 33,
+      "median_rub": 215000,
+      "p25_rub": 138750,
+      "p75_rub": 285000
+    },
+    {
+      "role": "design",
+      "count": 68,
+      "remote_pct": 51.5,
+      "with_salary": 12,
+      "median_rub": 150000,
+      "p25_rub": 93750,
+      "p75_rub": 212750
+    },
+    {
+      "role": "1c",
+      "count": 67,
+      "remote_pct": 34.3,
+      "with_salary": 30,
+      "median_rub": 225000,
+      "p25_rub": 175000,
+      "p75_rub": 250000
+    },
+    {
+      "role": "mobile",
+      "count": 64,
+      "remote_pct": 32.8,
+      "with_salary": 7,
+      "median_rub": 150000,
+      "p25_rub": 128250,
+      "p75_rub": 300000
+    },
+    {
+      "role": "frontend",
+      "count": 64,
+      "remote_pct": 56.2,
+      "with_salary": 8,
+      "median_rub": 209000,
+      "p25_rub": 114000,
+      "p75_rub": 230000
+    },
+    {
+      "role": "management",
+      "count": 63,
+      "remote_pct": 31.7,
+      "with_salary": 6,
+      "median_rub": 500000,
+      "p25_rub": 225000,
+      "p75_rub": 750000
+    },
+    {
+      "role": "project",
+      "count": 52,
+      "remote_pct": 38.5,
+      "with_salary": 14,
+      "median_rub": 130000,
+      "p25_rub": 100000,
+      "p75_rub": 305000
+    },
+    {
+      "role": "support",
+      "count": 43,
+      "remote_pct": 18.6,
+      "with_salary": 13,
+      "median_rub": 87000,
+      "p25_rub": 77500,
+      "p75_rub": 100000
+    },
+    {
+      "role": "other",
+      "count": 37,
+      "remote_pct": 37.8,
+      "with_salary": 9,
+      "median_rub": 97500,
+      "p25_rub": 74000,
+      "p75_rub": 125000
+    },
+    {
+      "role": "architecture",
+      "count": 34,
+      "remote_pct": 32.4,
+      "with_salary": 6,
+      "median_rub": 395000,
+      "p25_rub": 259500,
+      "p75_rub": 500000
+    }
+  ],
+  "by_grade": [
+    {
+      "grade": "intern",
+      "count": 62,
+      "with_salary": 13,
+      "median_rub": 77500
+    },
+    {
+      "grade": "junior",
+      "count": 115,
+      "with_salary": 39,
+      "median_rub": 100000
+    },
+    {
+      "grade": "middle",
+      "count": 589,
+      "with_salary": 107,
+      "median_rub": 175000
+    },
+    {
+      "grade": "senior",
+      "count": 630,
+      "with_salary": 117,
+      "median_rub": 295000
+    },
+    {
+      "grade": "lead",
+      "count": 237,
+      "with_salary": 28,
+      "median_rub": 300000
+    },
+    {
+      "grade": "any",
+      "count": 361,
+      "with_salary": 63,
+      "median_rub": 160000
+    }
+  ],
+  "top_skills": [
+    {
+      "skill": "python",
+      "count": 368,
+      "share_pct": 18.5,
+      "median_rub": 240000
+    },
+    {
+      "skill": "sql",
+      "count": 282,
+      "share_pct": 14.1,
+      "median_rub": 200000
+    },
+    {
+      "skill": "postgresql",
+      "count": 200,
+      "share_pct": 10.0,
+      "median_rub": 250000
+    },
+    {
+      "skill": "ai",
+      "count": 181,
+      "share_pct": 9.1,
+      "median_rub": 200000
+    },
+    {
+      "skill": "linux",
+      "count": 171,
+      "share_pct": 8.6,
+      "median_rub": 180000
+    },
+    {
+      "skill": "kubernetes",
+      "count": 164,
+      "share_pct": 8.2,
+      "median_rub": 350000
+    },
+    {
+      "skill": "qa",
+      "count": 135,
+      "share_pct": 6.8,
+      "median_rub": 150000
+    },
+    {
+      "skill": "llm",
+      "count": 133,
+      "share_pct": 6.7,
+      "median_rub": 300000
+    },
+    {
+      "skill": "remote",
+      "count": 133,
+      "share_pct": 6.7,
+      "median_rub": 250000
+    },
+    {
+      "skill": "docker",
+      "count": 124,
+      "share_pct": 6.2,
+      "median_rub": 240000
+    },
+    {
+      "skill": "backend",
+      "count": 116,
+      "share_pct": 5.8,
+      "median_rub": 240000
+    },
+    {
+      "skill": "java",
+      "count": 113,
+      "share_pct": 5.7,
+      "median_rub": 212500
+    },
+    {
+      "skill": "gamedev",
+      "count": 112,
+      "share_pct": 5.6,
+      "median_rub": 100000
+    },
+    {
+      "skill": "typescript",
+      "count": 108,
+      "share_pct": 5.4,
+      "median_rub": 215000
+    },
+    {
+      "skill": "devops",
+      "count": 102,
+      "share_pct": 5.1,
+      "median_rub": 280379
+    },
+    {
+      "skill": "kafka",
+      "count": 100,
+      "share_pct": 5.0,
+      "median_rub": 255000
+    },
+    {
+      "skill": "fintech",
+      "count": 97,
+      "share_pct": 4.9,
+      "median_rub": 225000
+    },
+    {
+      "skill": "react",
+      "count": 90,
+      "share_pct": 4.5,
+      "median_rub": 210000
+    },
+    {
+      "skill": "ml",
+      "count": 86,
+      "share_pct": 4.3,
+      "median_rub": 350000
+    },
+    {
+      "skill": "senior",
+      "count": 84,
+      "share_pct": 4.2,
+      "median_rub": 300000
+    },
+    {
+      "skill": "ci/cd",
+      "count": 68,
+      "share_pct": 3.4,
+      "median_rub": 130000
+    },
+    {
+      "skill": "javascript",
+      "count": 59,
+      "share_pct": 3.0,
+      "median_rub": 220000
+    },
+    {
+      "skill": "rest api",
+      "count": 58,
+      "share_pct": 2.9,
+      "median_rub": 150000
+    },
+    {
+      "skill": "clickhouse",
+      "count": 52,
+      "share_pct": 2.6,
+      "median_rub": 425000
+    },
+    {
+      "skill": "c++",
+      "count": 51,
+      "share_pct": 2.6,
+      "median_rub": 250000
+    },
+    {
+      "skill": "fastapi",
+      "count": 51,
+      "share_pct": 2.6,
+      "median_rub": 250000
+    },
+    {
+      "skill": "git",
+      "count": 50,
+      "share_pct": 2.5,
+      "median_rub": 180000
+    },
+    {
+      "skill": "mobile",
+      "count": 50,
+      "share_pct": 2.5,
+      "median_rub": 152000
+    },
+    {
+      "skill": "security",
+      "count": 49,
+      "share_pct": 2.5,
+      "median_rub": 475000
+    },
+    {
+      "skill": "bi",
+      "count": 48,
+      "share_pct": 2.4,
+      "median_rub": 180000
+    }
+  ],
+  "top_cities": [
+    {
+      "city": "Москва",
+      "count": 592
+    },
+    {
+      "city": "Санкт-Петербург",
+      "count": 67
+    },
+    {
+      "city": "Минск",
+      "count": 35
+    },
+    {
+      "city": "Армения",
+      "count": 27
+    },
+    {
+      "city": "Ташкент",
+      "count": 21
+    },
+    {
+      "city": "Новосибирск",
+      "count": 21
+    },
+    {
+      "city": "Екатеринбург",
+      "count": 19
+    },
+    {
+      "city": "Алматы",
+      "count": 19
+    },
+    {
+      "city": "Сербия",
+      "count": 13
+    },
+    {
+      "city": "Лимассол",
+      "count": 13
+    },
+    {
+      "city": "Кипр",
+      "count": 12
+    },
+    {
+      "city": "Узбекистан",
+      "count": 11
+    }
+  ]
+}
