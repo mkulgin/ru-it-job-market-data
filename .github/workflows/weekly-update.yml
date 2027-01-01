@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Fetch latest anonymized snapshot from gitjob.ru
         run: python3 scripts/update_dataset.py
-      - name: Commit and push changes
+      - name: Commit and push changes to GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -29,3 +29,29 @@ jobs:
           else
             echo "No changes to commit."
           fi
+      - name: Sync latest snapshot to Hugging Face Datasets
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "HF_TOKEN secret is not set; skipping Hugging Face sync."
+            exit 0
+          fi
+          python3 -m pip install --quiet huggingface_hub
+          python3 - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          api.upload_folder(
+              folder_path="data/latest",
+              path_in_repo="",
+              repo_id="mkulgin/ru-it-job-market-data",
+              repo_type="dataset",
+              allow_patterns=["summary.json", "roles.csv", "skills.csv"],
+              commit_message=f"chore(data): weekly IT job market snapshot ({today})",
+          )
+          print("Synced latest snapshot to Hugging Face dataset mkulgin/ru-it-job-market-data")
+          PY
