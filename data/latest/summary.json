@@ -1,23 +1,23 @@
 {
-  "updated_at": "2027-01-01T14:39:51+00:00",
+  "updated_at": "2027-01-01T15:29:30+00:00",
   "source": "gitjob.ru",
   "source_url": "https://gitjob.ru/open-data",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "attribution": "Источник: gitjob.ru (https://gitjob.ru/open-data)",
   "totals": {
-    "active_vacancies": 1994,
-    "with_salary": 367,
+    "active_vacancies": 1988,
+    "with_salary": 365,
     "with_salary_pct": 18.4,
-    "remote_count": 810,
-    "remote_pct": 40.6,
-    "direct_employers_pct": 44.5,
+    "remote_count": 804,
+    "remote_pct": 40.4,
+    "direct_employers_pct": 44.6,
     "median_salary_rub": 200000
   },
   "by_role": [
     {
       "role": "backend",
       "count": 323,
-      "remote_pct": 48.9,
+      "remote_pct": 49.2,
       "with_salary": 72,
       "median_rub": 250000,
       "p25_rub": 180000,
@@ -25,11 +25,11 @@
     },
     {
       "role": "analytics",
-      "count": 257,
-      "remote_pct": 27.6,
-      "with_salary": 32,
-      "median_rub": 200000,
-      "p25_rub": 161500,
+      "count": 256,
+      "remote_pct": 27.3,
+      "with_salary": 31,
+      "median_rub": 180000,
+      "p25_rub": 140000,
       "p75_rub": 255000
     },
     {
@@ -43,9 +43,9 @@
     },
     {
       "role": "data_ml",
-      "count": 171,
-      "remote_pct": 39.8,
-      "with_salary": 25,
+      "count": 169,
+      "remote_pct": 39.1,
+      "with_salary": 23,
       "median_rub": 280000,
       "p25_rub": 180000,
       "p75_rub": 368000
@@ -61,8 +61,8 @@
     },
     {
       "role": "security",
-      "count": 130,
-      "remote_pct": 25.4,
+      "count": 129,
+      "remote_pct": 24.8,
       "with_salary": 6,
       "median_rub": 180000,
       "p25_rub": 130000,
@@ -79,11 +79,11 @@
     },
     {
       "role": "product",
-      "count": 95,
-      "remote_pct": 41.1,
+      "count": 94,
+      "remote_pct": 40.4,
       "with_salary": 15,
       "median_rub": 300000,
-      "p25_rub": 200000,
+      "p25_rub": 185000,
       "p75_rub": 475000
     },
     {
@@ -114,6 +114,15 @@
       "p75_rub": 250000
     },
     {
+      "role": "frontend",
+      "count": 65,
+      "remote_pct": 55.4,
+      "with_salary": 9,
+      "median_rub": 206000,
+      "p25_rub": 114000,
+      "p75_rub": 220000
+    },
+    {
       "role": "mobile",
       "count": 64,
       "remote_pct": 32.8,
@@ -121,15 +130,6 @@
       "median_rub": 150000,
       "p25_rub": 128250,
       "p75_rub": 300000
-    },
-    {
-      "role": "frontend",
-      "count": 64,
-      "remote_pct": 56.2,
-      "with_salary": 8,
-      "median_rub": 209000,
-      "p25_rub": 114000,
-      "p75_rub": 230000
     },
     {
       "role": "management",
@@ -142,8 +142,8 @@
     },
     {
       "role": "project",
-      "count": 52,
-      "remote_pct": 38.5,
+      "count": 51,
+      "remote_pct": 37.3,
       "with_salary": 14,
       "median_rub": 130000,
       "p25_rub": 100000,
@@ -169,8 +169,8 @@
     },
     {
       "role": "architecture",
-      "count": 34,
-      "remote_pct": 32.4,
+      "count": 33,
+      "remote_pct": 30.3,
       "with_salary": 6,
       "median_rub": 395000,
       "p25_rub": 259500,
@@ -181,36 +181,36 @@
     {
       "grade": "intern",
       "count": 62,
-      "with_salary": 13,
+      "with_salary": 14,
       "median_rub": 77500
     },
     {
       "grade": "junior",
-      "count": 115,
+      "count": 113,
       "with_salary": 39,
       "median_rub": 100000
     },
     {
       "grade": "middle",
-      "count": 589,
-      "with_salary": 107,
+      "count": 590,
+      "with_salary": 106,
       "median_rub": 175000
     },
     {
       "grade": "senior",
-      "count": 630,
-      "with_salary": 117,
+      "count": 627,
+      "with_salary": 116,
       "median_rub": 295000
     },
     {
       "grade": "lead",
-      "count": 237,
-      "with_salary": 28,
-      "median_rub": 300000
+      "count": 236,
+      "with_salary": 27,
+      "median_rub": 290000
     },
     {
       "grade": "any",
-      "count": 361,
+      "count": 360,
       "with_salary": 63,
       "median_rub": 160000
     }
@@ -225,13 +225,13 @@
     {
       "skill": "sql",
       "count": 282,
-      "share_pct": 14.1,
+      "share_pct": 14.2,
       "median_rub": 200000
     },
     {
       "skill": "postgresql",
       "count": 200,
-      "share_pct": 10.0,
+      "share_pct": 10.1,
       "median_rub": 250000
     },
     {
@@ -242,14 +242,14 @@
     },
     {
       "skill": "linux",
-      "count": 171,
-      "share_pct": 8.6,
+      "count": 172,
+      "share_pct": 8.7,
       "median_rub": 180000
     },
     {
       "skill": "kubernetes",
-      "count": 164,
-      "share_pct": 8.2,
+      "count": 165,
+      "share_pct": 8.3,
       "median_rub": 350000
     },
     {
@@ -259,16 +259,16 @@
       "median_rub": 150000
     },
     {
-      "skill": "llm",
-      "count": 133,
-      "share_pct": 6.7,
-      "median_rub": 300000
-    },
-    {
       "skill": "remote",
       "count": 133,
       "share_pct": 6.7,
       "median_rub": 250000
+    },
+    {
+      "skill": "llm",
+      "count": 131,
+      "share_pct": 6.6,
+      "median_rub": 300000
     },
     {
       "skill": "docker",
@@ -278,7 +278,7 @@
     },
     {
       "skill": "backend",
-      "count": 116,
+      "count": 115,
       "share_pct": 5.8,
       "median_rub": 240000
     },
@@ -296,21 +296,21 @@
     },
     {
       "skill": "typescript",
-      "count": 108,
+      "count": 107,
       "share_pct": 5.4,
       "median_rub": 215000
+    },
+    {
+      "skill": "kafka",
+      "count": 102,
+      "share_pct": 5.1,
+      "median_rub": 255000
     },
     {
       "skill": "devops",
       "count": 102,
       "share_pct": 5.1,
       "median_rub": 280379
-    },
-    {
-      "skill": "kafka",
-      "count": 100,
-      "share_pct": 5.0,
-      "median_rub": 255000
     },
     {
       "skill": "fintech",
@@ -320,9 +320,9 @@
     },
     {
       "skill": "react",
-      "count": 90,
-      "share_pct": 4.5,
-      "median_rub": 210000
+      "count": 91,
+      "share_pct": 4.6,
+      "median_rub": 209000
     },
     {
       "skill": "ml",
@@ -332,7 +332,7 @@
     },
     {
       "skill": "senior",
-      "count": 84,
+      "count": 83,
       "share_pct": 4.2,
       "median_rub": 300000
     },
@@ -344,13 +344,13 @@
     },
     {
       "skill": "javascript",
-      "count": 59,
+      "count": 60,
       "share_pct": 3.0,
-      "median_rub": 220000
+      "median_rub": 210000
     },
     {
       "skill": "rest api",
-      "count": 58,
+      "count": 57,
       "share_pct": 2.9,
       "median_rub": 150000
     },
@@ -408,7 +408,7 @@
     },
     {
       "city": "Минск",
-      "count": 35
+      "count": 34
     },
     {
       "city": "Армения",
