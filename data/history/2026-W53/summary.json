@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-01T15:29:30+00:00",
+  "updated_at": "2027-01-01T15:37:10+00:00",
   "source": "gitjob.ru",
   "source_url": "https://gitjob.ru/open-data",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
   "attribution": "Источник: gitjob.ru (https://gitjob.ru/open-data)",
   "totals": {
-    "active_vacancies": 1988,
-    "with_salary": 365,
-    "with_salary_pct": 18.4,
-    "remote_count": 804,
-    "remote_pct": 40.4,
+    "active_vacancies": 1985,
+    "with_salary": 364,
+    "with_salary_pct": 18.3,
+    "remote_count": 803,
+    "remote_pct": 40.5,
     "direct_employers_pct": 44.6,
     "median_salary_rub": 200000
   },
@@ -34,8 +34,8 @@
     },
     {
       "role": "devops",
-      "count": 190,
-      "remote_pct": 34.2,
+      "count": 189,
+      "remote_pct": 33.9,
       "with_salary": 37,
       "median_rub": 237500,
       "p25_rub": 110000,
@@ -52,8 +52,8 @@
     },
     {
       "role": "qa",
-      "count": 142,
-      "remote_pct": 47.2,
+      "count": 141,
+      "remote_pct": 47.5,
       "with_salary": 26,
       "median_rub": 150000,
       "p25_rub": 65000,
@@ -79,9 +79,9 @@
     },
     {
       "role": "product",
-      "count": 94,
-      "remote_pct": 40.4,
-      "with_salary": 15,
+      "count": 93,
+      "remote_pct": 40.9,
+      "with_salary": 14,
       "median_rub": 300000,
       "p25_rub": 185000,
       "p75_rub": 475000
@@ -192,15 +192,15 @@
     },
     {
       "grade": "middle",
-      "count": 590,
+      "count": 589,
       "with_salary": 106,
       "median_rub": 175000
     },
     {
       "grade": "senior",
-      "count": 627,
-      "with_salary": 116,
-      "median_rub": 295000
+      "count": 626,
+      "with_salary": 115,
+      "median_rub": 285000
     },
     {
       "grade": "lead",
@@ -210,7 +210,7 @@
     },
     {
       "grade": "any",
-      "count": 360,
+      "count": 359,
       "with_salary": 63,
       "median_rub": 160000
     }
@@ -236,25 +236,25 @@
     },
     {
       "skill": "ai",
-      "count": 181,
+      "count": 180,
       "share_pct": 9.1,
-      "median_rub": 200000
+      "median_rub": 185000
     },
     {
       "skill": "linux",
-      "count": 172,
-      "share_pct": 8.7,
+      "count": 171,
+      "share_pct": 8.6,
       "median_rub": 180000
     },
     {
       "skill": "kubernetes",
-      "count": 165,
+      "count": 164,
       "share_pct": 8.3,
       "median_rub": 350000
     },
     {
       "skill": "qa",
-      "count": 135,
+      "count": 134,
       "share_pct": 6.8,
       "median_rub": 150000
     },
@@ -308,7 +308,7 @@
     },
     {
       "skill": "devops",
-      "count": 102,
+      "count": 101,
       "share_pct": 5.1,
       "median_rub": 280379
     },
@@ -350,8 +350,8 @@
     },
     {
       "skill": "rest api",
-      "count": 57,
-      "share_pct": 2.9,
+      "count": 56,
+      "share_pct": 2.8,
       "median_rub": 150000
     },
     {
@@ -400,7 +400,7 @@
   "top_cities": [
     {
       "city": "Москва",
-      "count": 592
+      "count": 589
     },
     {
       "city": "Санкт-Петербург",

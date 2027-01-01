@@ -66,7 +66,7 @@ Weekly auto-updated, **100% anonymized** open dataset of direct IT vacancies in 
 - **Live salary calculator:** [gitjob.ru/salary](https://gitjob.ru/salary)
 - **Live IT Market Pulse:** [gitjob.ru/pulse](https://gitjob.ru/pulse)
 - **Direct hiring companies:** [gitjob.ru/hiring-now](https://gitjob.ru/hiring-now)
-- **License:** [CC BY 4.0](LICENSE) — free for analytics, articles, pet projects, Kaggle notebooks, and research with attribution to `gitjob.ru`.
+- **Copyright & License:** Database protected under Russian Civil Code Part IV (Arts. 1260, 1333–1336; author: **Maxim Kulgin**). Aggregated open-data slices are licensed under [CC BY 4.0](LICENSE); free for non-commercial projects, research, and articles with a mandatory explicit active hyperlink to the author and [gitjob.ru/open-data](https://gitjob.ru/open-data). Commercial bulk scraping of the vacancy database is prohibited ([legal terms](https://gitjob.ru/about)).
 - **Privacy & compliance:** Aggregated statistics only; zero personal data (152-FZ compliant), direct employers & tech channels only, zero recruiting agencies.
 
 ---
@@ -129,7 +129,7 @@ print(roles.sort_values("median_rub", ascending=False).head(10))
 - **Зеркала датасета:** [Hugging Face](https://huggingface.co/datasets/mkulgin/ru-it-job-market-data) · [Kaggle](https://www.kaggle.com/datasets/mkulgin/russian-and-cis-it-job-market-and-salaries-open-data)
 - **Публичный MCP-сервер для AI-ассистентов:** `POST https://gitjob.ru/api/mcp` ([спецификация](https://gitjob.ru/llms.txt))
 
-Можно свободно использовать в статьях, исследованиях, дипломах, дашбордах и пет-проектах с указанием источника: `gitjob.ru (https://gitjob.ru/open-data)`.
+**Авторское и смежное право РФ:** структурированная база данных и аналитические срезы **gitjob.ru** охраняются законодательством РФ (ст. 1260, ст. 1333–1336 ГК РФ; автор — **Максим Кульгин**). Для некоммерческих проектов, исследований, дипломов, блогов и пет-проектов использование свободно (агрегированные срезы — по лицензии **CC BY 4.0**) при обязательном указании автора и явной активной гиперссылки на проект: [Максим Кульгин / gitjob.ru](https://gitjob.ru/open-data). Коммерческое массовое копирование базы вакансий без согласия автора запрещено ([правовая информация](https://gitjob.ru/about)).
 """
 
 
@@ -275,7 +275,7 @@ print(roles.sort_values("median_rub", ascending=False).head(10))</code></pre>
 
     <section id="ru" lang="ru" style="margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #e7e1d6">
       <h2>Открытые данные IT-рынка и зарплат РФ и СНГ (CC BY 4.0)</h2>
-      <p>Еженедельно обновляемый обезличенный датасет прямых IT-вакансий без агентств (0 ПДн, 152-ФЗ). Текущий срез ({updated_at}): <strong>{totals.get('active_vacancies', 0):,}</strong> вакансий, доля удалёнки <strong>{totals.get('remote_pct', 0)}%</strong>, медиана зарплат <strong>{fmt_rub(totals.get('median_salary_rub'))}</strong>.</p>
+      <p>Еженедельно обновляемый обезличенный датасет прямых IT-вакансий без агентств (0 ПДн, 152-ФЗ). База данных охраняется авторским и смежным правом РФ (ст. 1260, 1333–1336 ГК РФ; автор: Максим Кульгин). Свободно для некоммерческих проектов и публикаций с обязательной активной гиперссылкой на <a href="https://gitjob.ru/open-data">gitjob.ru</a>. Текущий срез ({updated_at}): <strong>{totals.get('active_vacancies', 0):,}</strong> вакансий, доля удалёнки <strong>{totals.get('remote_pct', 0)}%</strong>, медиана зарплат <strong>{fmt_rub(totals.get('median_salary_rub'))}</strong>.</p>
       <p>
         <a href="https://gitjob.ru/open-data">Портал открытых данных gitjob.ru</a> &middot;
         <a href="https://pypi.org/project/gitjob-data/">PyPI gitjob-data</a> &middot;
